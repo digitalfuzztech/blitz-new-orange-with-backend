@@ -7,7 +7,7 @@ const LIVE_SECTIONS = ["products", "services", "solutions", "industries"];
 
 export function isRouteLive(to?: string) {
   if (!to) return false;
-  if (to === "/") return true;
+  if (["/", "/contact", "/book-demo", "/login"].includes(to)) return true;
   const section = to.split("/").filter(Boolean)[0];
   return LIVE_SECTIONS.includes(section ?? "");
 }
@@ -61,7 +61,9 @@ export function SmartLink({
         className={cn("cursor-not-allowed opacity-60", className)}
       >
         {children}
-        {showBadge ? <ComingSoonBadge className={cn("ml-2", badgeClassName)} /> : null}
+        {showBadge ? (
+          <ComingSoonBadge className={cn("ml-2", badgeClassName)} />
+        ) : null}
       </span>
     );
   }

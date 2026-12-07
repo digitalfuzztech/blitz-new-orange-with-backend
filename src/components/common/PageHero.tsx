@@ -77,7 +77,7 @@ export function CTASection({
             <SmartLink
               to={secondaryTo}
               showBadge={false}
-              className="inline-flex h-12 items-center justify-center rounded-full border border-border bg-white px-7 text-sm font-semibold text-black transition-colors hover:border-primary hover:bg-accent"
+              className="inline-flex h-12 items-center justify-center rounded-full border border-border bg-white px-7 text-sm font-semibold text-brand-dark transition-colors hover:border-primary hover:bg-accent"
             >
               {secondaryLabel}
             </SmartLink>
