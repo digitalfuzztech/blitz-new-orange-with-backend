@@ -3,7 +3,13 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 /** Route sections that actually exist in src/routes today. */
-const LIVE_SECTIONS = ["products", "services", "solutions", "industries"];
+const LIVE_SECTIONS = [
+  "portfolio",
+  "products",
+  "services",
+  "solutions",
+  "industries",
+];
 
 export function isRouteLive(to?: string) {
   if (!to) return false;

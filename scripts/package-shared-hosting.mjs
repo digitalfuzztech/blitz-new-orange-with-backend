@@ -29,7 +29,7 @@ export async function filesIn(directory) {
 for (const path of await filesIn(source)) {
   assert.match(
     path,
-    /\.(html|js|css|png|jpe?g|webp|avif|svg|ico|woff2?|ttf|txt)$/i,
+    /\.(html|js|css|png|jpe?g|webp|avif|svg|ico|woff2?|ttf|pdf|xml|txt)$/i,
   );
   assert.doesNotMatch(
     path,

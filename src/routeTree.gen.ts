@@ -28,9 +28,11 @@ import { Route as AppSetupRouteImport } from './routes/app.setup'
 import { Route as AppTaskManagerRouteImport } from './routes/app.task-manager'
 import { Route as AppTasksRouteImport } from './routes/app.tasks'
 import { Route as AppWhatsappAiChatbotRouteImport } from './routes/app.whatsapp-ai-chatbot'
+import { Route as PortfolioPrintRouteImport } from './routes/portfolio.print'
 import { Route as AuthAuthCompleteRouteImport } from './routes/_auth.auth.complete'
 import { Route as PublicIndustriesIndexRouteImport } from './routes/_public.industries.index'
 import { Route as PublicIndustriesSlugRouteImport } from './routes/_public.industries.$slug'
+import { Route as PublicPortfolioIndexRouteImport } from './routes/_public.portfolio.index'
 import { Route as PublicProductsIndexRouteImport } from './routes/_public.products.index'
 import { Route as PublicProductsSlugRouteImport } from './routes/_public.products.$slug'
 import { Route as PublicServicesIndexRouteImport } from './routes/_public.services.index'
@@ -39,6 +41,7 @@ import { Route as PublicSolutionsIndexRouteImport } from './routes/_public.solut
 import { Route as PublicSolutionsSlugRouteImport } from './routes/_public.solutions.$slug'
 import { Route as AppTaskManagerBusinessRouteImport } from './routes/app.task-manager._business'
 import { Route as AppTaskManagerSetupRouteImport } from './routes/app.task-manager.setup'
+import { Route as PublicPortfolioProjectsSlugRouteImport } from './routes/_public.portfolio.projects.$slug'
 import { Route as AppTaskManagerBusinessIndexRouteImport } from './routes/app.task-manager._business.index'
 import { Route as AppTaskManagerBusinessProjectsRouteImport } from './routes/app.task-manager._business.projects'
 import { Route as AppTaskManagerBusinessReportsRouteImport } from './routes/app.task-manager._business.reports'
@@ -138,6 +141,11 @@ const AppWhatsappAiChatbotRoute = AppWhatsappAiChatbotRouteImport.update({
   path: '/whatsapp-ai-chatbot',
   getParentRoute: () => AppRoute,
 } as any)
+const PortfolioPrintRoute = PortfolioPrintRouteImport.update({
+  id: '/portfolio/print',
+  path: '/portfolio/print',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthAuthCompleteRoute = AuthAuthCompleteRouteImport.update({
   id: '/auth/complete',
   path: '/auth/complete',
@@ -151,6 +159,11 @@ const PublicIndustriesIndexRoute = PublicIndustriesIndexRouteImport.update({
 const PublicIndustriesSlugRoute = PublicIndustriesSlugRouteImport.update({
   id: '/industries/$slug',
   path: '/industries/$slug',
+  getParentRoute: () => PublicRoute,
+} as any)
+const PublicPortfolioIndexRoute = PublicPortfolioIndexRouteImport.update({
+  id: '/portfolio/',
+  path: '/portfolio/',
   getParentRoute: () => PublicRoute,
 } as any)
 const PublicProductsIndexRoute = PublicProductsIndexRouteImport.update({
@@ -192,6 +205,12 @@ const AppTaskManagerSetupRoute = AppTaskManagerSetupRouteImport.update({
   path: '/setup',
   getParentRoute: () => AppTaskManagerRoute,
 } as any)
+const PublicPortfolioProjectsSlugRoute =
+  PublicPortfolioProjectsSlugRouteImport.update({
+    id: '/portfolio/projects/$slug',
+    path: '/portfolio/projects/$slug',
+    getParentRoute: () => PublicRoute,
+  } as any)
 const AppTaskManagerBusinessIndexRoute =
   AppTaskManagerBusinessIndexRouteImport.update({
     id: '/',
@@ -240,6 +259,7 @@ export interface FileRoutesByFullPath {
   '/app/task-manager': typeof AppTaskManagerRouteWithChildren
   '/app/tasks': typeof AppTasksRoute
   '/app/whatsapp-ai-chatbot': typeof AppWhatsappAiChatbotRoute
+  '/portfolio/print': typeof PortfolioPrintRoute
   '/app/': typeof AppIndexRoute
   '/auth/complete': typeof AuthAuthCompleteRoute
   '/industries/$slug': typeof PublicIndustriesSlugRoute
@@ -248,9 +268,11 @@ export interface FileRoutesByFullPath {
   '/solutions/$slug': typeof PublicSolutionsSlugRoute
   '/app/task-manager/setup': typeof AppTaskManagerSetupRoute
   '/industries/': typeof PublicIndustriesIndexRoute
+  '/portfolio/': typeof PublicPortfolioIndexRoute
   '/products/': typeof PublicProductsIndexRoute
   '/services/': typeof PublicServicesIndexRoute
   '/solutions/': typeof PublicSolutionsIndexRoute
+  '/portfolio/projects/$slug': typeof PublicPortfolioProjectsSlugRoute
   '/app/task-manager/projects': typeof AppTaskManagerBusinessProjectsRoute
   '/app/task-manager/reports': typeof AppTaskManagerBusinessReportsRoute
   '/app/task-manager/settings': typeof AppTaskManagerBusinessSettingsRoute
@@ -273,6 +295,7 @@ export interface FileRoutesByTo {
   '/app/task-manager': typeof AppTaskManagerBusinessIndexRoute
   '/app/tasks': typeof AppTasksRoute
   '/app/whatsapp-ai-chatbot': typeof AppWhatsappAiChatbotRoute
+  '/portfolio/print': typeof PortfolioPrintRoute
   '/app': typeof AppIndexRoute
   '/auth/complete': typeof AuthAuthCompleteRoute
   '/industries/$slug': typeof PublicIndustriesSlugRoute
@@ -281,9 +304,11 @@ export interface FileRoutesByTo {
   '/solutions/$slug': typeof PublicSolutionsSlugRoute
   '/app/task-manager/setup': typeof AppTaskManagerSetupRoute
   '/industries': typeof PublicIndustriesIndexRoute
+  '/portfolio': typeof PublicPortfolioIndexRoute
   '/products': typeof PublicProductsIndexRoute
   '/services': typeof PublicServicesIndexRoute
   '/solutions': typeof PublicSolutionsIndexRoute
+  '/portfolio/projects/$slug': typeof PublicPortfolioProjectsSlugRoute
   '/app/task-manager/projects': typeof AppTaskManagerBusinessProjectsRoute
   '/app/task-manager/reports': typeof AppTaskManagerBusinessReportsRoute
   '/app/task-manager/settings': typeof AppTaskManagerBusinessSettingsRoute
@@ -308,6 +333,7 @@ export interface FileRoutesById {
   '/app/task-manager': typeof AppTaskManagerRouteWithChildren
   '/app/tasks': typeof AppTasksRoute
   '/app/whatsapp-ai-chatbot': typeof AppWhatsappAiChatbotRoute
+  '/portfolio/print': typeof PortfolioPrintRoute
   '/_public/': typeof PublicIndexRoute
   '/app/': typeof AppIndexRoute
   '/_auth/auth/complete': typeof AuthAuthCompleteRoute
@@ -318,9 +344,11 @@ export interface FileRoutesById {
   '/app/task-manager/_business': typeof AppTaskManagerBusinessRouteWithChildren
   '/app/task-manager/setup': typeof AppTaskManagerSetupRoute
   '/_public/industries/': typeof PublicIndustriesIndexRoute
+  '/_public/portfolio/': typeof PublicPortfolioIndexRoute
   '/_public/products/': typeof PublicProductsIndexRoute
   '/_public/services/': typeof PublicServicesIndexRoute
   '/_public/solutions/': typeof PublicSolutionsIndexRoute
+  '/_public/portfolio/projects/$slug': typeof PublicPortfolioProjectsSlugRoute
   '/app/task-manager/_business/projects': typeof AppTaskManagerBusinessProjectsRoute
   '/app/task-manager/_business/reports': typeof AppTaskManagerBusinessReportsRoute
   '/app/task-manager/_business/settings': typeof AppTaskManagerBusinessSettingsRoute
@@ -346,6 +374,7 @@ export interface FileRouteTypes {
     | '/app/task-manager'
     | '/app/tasks'
     | '/app/whatsapp-ai-chatbot'
+    | '/portfolio/print'
     | '/app/'
     | '/auth/complete'
     | '/industries/$slug'
@@ -354,9 +383,11 @@ export interface FileRouteTypes {
     | '/solutions/$slug'
     | '/app/task-manager/setup'
     | '/industries/'
+    | '/portfolio/'
     | '/products/'
     | '/services/'
     | '/solutions/'
+    | '/portfolio/projects/$slug'
     | '/app/task-manager/projects'
     | '/app/task-manager/reports'
     | '/app/task-manager/settings'
@@ -379,6 +410,7 @@ export interface FileRouteTypes {
     | '/app/task-manager'
     | '/app/tasks'
     | '/app/whatsapp-ai-chatbot'
+    | '/portfolio/print'
     | '/app'
     | '/auth/complete'
     | '/industries/$slug'
@@ -387,9 +419,11 @@ export interface FileRouteTypes {
     | '/solutions/$slug'
     | '/app/task-manager/setup'
     | '/industries'
+    | '/portfolio'
     | '/products'
     | '/services'
     | '/solutions'
+    | '/portfolio/projects/$slug'
     | '/app/task-manager/projects'
     | '/app/task-manager/reports'
     | '/app/task-manager/settings'
@@ -413,6 +447,7 @@ export interface FileRouteTypes {
     | '/app/task-manager'
     | '/app/tasks'
     | '/app/whatsapp-ai-chatbot'
+    | '/portfolio/print'
     | '/_public/'
     | '/app/'
     | '/_auth/auth/complete'
@@ -423,9 +458,11 @@ export interface FileRouteTypes {
     | '/app/task-manager/_business'
     | '/app/task-manager/setup'
     | '/_public/industries/'
+    | '/_public/portfolio/'
     | '/_public/products/'
     | '/_public/services/'
     | '/_public/solutions/'
+    | '/_public/portfolio/projects/$slug'
     | '/app/task-manager/_business/projects'
     | '/app/task-manager/_business/reports'
     | '/app/task-manager/_business/settings'
@@ -439,6 +476,7 @@ export interface RootRouteChildren {
   AdminRoute: typeof AdminRoute
   AppRoute: typeof AppRouteWithChildren
   PortalRoute: typeof PortalRoute
+  PortfolioPrintRoute: typeof PortfolioPrintRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -576,6 +614,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AppWhatsappAiChatbotRouteImport
       parentRoute: typeof AppRoute
     }
+    '/portfolio/print': {
+      id: '/portfolio/print'
+      path: '/portfolio/print'
+      fullPath: '/portfolio/print'
+      preLoaderRoute: typeof PortfolioPrintRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_auth/auth/complete': {
       id: '/_auth/auth/complete'
       path: '/auth/complete'
@@ -595,6 +640,13 @@ declare module '@tanstack/react-router' {
       path: '/industries/$slug'
       fullPath: '/industries/$slug'
       preLoaderRoute: typeof PublicIndustriesSlugRouteImport
+      parentRoute: typeof PublicRoute
+    }
+    '/_public/portfolio/': {
+      id: '/_public/portfolio/'
+      path: '/portfolio'
+      fullPath: '/portfolio/'
+      preLoaderRoute: typeof PublicPortfolioIndexRouteImport
       parentRoute: typeof PublicRoute
     }
     '/_public/products/': {
@@ -652,6 +704,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/app/task-manager/setup'
       preLoaderRoute: typeof AppTaskManagerSetupRouteImport
       parentRoute: typeof AppTaskManagerRoute
+    }
+    '/_public/portfolio/projects/$slug': {
+      id: '/_public/portfolio/projects/$slug'
+      path: '/portfolio/projects/$slug'
+      fullPath: '/portfolio/projects/$slug'
+      preLoaderRoute: typeof PublicPortfolioProjectsSlugRouteImport
+      parentRoute: typeof PublicRoute
     }
     '/app/task-manager/_business/': {
       id: '/app/task-manager/_business/'
@@ -716,9 +775,11 @@ interface PublicRouteChildren {
   PublicServicesSlugRoute: typeof PublicServicesSlugRoute
   PublicSolutionsSlugRoute: typeof PublicSolutionsSlugRoute
   PublicIndustriesIndexRoute: typeof PublicIndustriesIndexRoute
+  PublicPortfolioIndexRoute: typeof PublicPortfolioIndexRoute
   PublicProductsIndexRoute: typeof PublicProductsIndexRoute
   PublicServicesIndexRoute: typeof PublicServicesIndexRoute
   PublicSolutionsIndexRoute: typeof PublicSolutionsIndexRoute
+  PublicPortfolioProjectsSlugRoute: typeof PublicPortfolioProjectsSlugRoute
 }
 
 const PublicRouteChildren: PublicRouteChildren = {
@@ -730,9 +791,11 @@ const PublicRouteChildren: PublicRouteChildren = {
   PublicServicesSlugRoute: PublicServicesSlugRoute,
   PublicSolutionsSlugRoute: PublicSolutionsSlugRoute,
   PublicIndustriesIndexRoute: PublicIndustriesIndexRoute,
+  PublicPortfolioIndexRoute: PublicPortfolioIndexRoute,
   PublicProductsIndexRoute: PublicProductsIndexRoute,
   PublicServicesIndexRoute: PublicServicesIndexRoute,
   PublicSolutionsIndexRoute: PublicSolutionsIndexRoute,
+  PublicPortfolioProjectsSlugRoute: PublicPortfolioProjectsSlugRoute,
 }
 
 const PublicRouteWithChildren =
@@ -804,6 +867,7 @@ const rootRouteChildren: RootRouteChildren = {
   AdminRoute: AdminRoute,
   AppRoute: AppRouteWithChildren,
   PortalRoute: PortalRoute,
+  PortfolioPrintRoute: PortfolioPrintRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

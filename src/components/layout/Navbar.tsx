@@ -96,6 +96,7 @@ const menus: {
   items?: MegaItem[];
   columns?: number;
 }[] = [
+  { label: "Portfolio", to: "/portfolio" },
   { label: "Products", items: productItems, columns: 3 },
   { label: "Services", items: serviceItems, columns: 3 },
   { label: "Solutions", items: solutionItems, columns: 2 },
@@ -372,6 +373,7 @@ export function Navbar({ onOpenSearch }: { onOpenSearch: () => void }) {
                       key={menu.label}
                       to={menu.to!}
                       onClick={() => setMobileOpen(false)}
+                      activeProps={{ className: "text-secondary bg-accent" }}
                       className="flex items-center border-b border-border/60 py-3.5 text-base font-medium"
                     >
                       {menu.label}

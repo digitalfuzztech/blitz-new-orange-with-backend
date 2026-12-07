@@ -7,12 +7,12 @@ export const site = {
     sales: "sales@blitzelement.com",
     support: "support@blitzelement.com",
   },
-  phone: "+1 (415) 555-0142",
-  whatsapp: "+1 (415) 555-0188",
+  phone: "+977-9861840708",
+  whatsapp: "+977-9861840708",
   address: {
-    line1: "88 Ellis Street, Suite 900",
-    city: "San Francisco, CA 94102",
-    country: "United States",
+    line1: "Pulchowk, Lalitpur-03",
+    city: "Lalitpur",
+    country: "Nepal",
   },
   offices: [
     { city: "San Francisco", detail: "88 Ellis Street, Suite 900", tz: "PT · 9:00–18:00" },

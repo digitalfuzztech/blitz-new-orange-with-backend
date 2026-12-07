@@ -17,16 +17,9 @@ export function Logo({
       className={cn("group flex items-center gap-2.5", className)}
       aria-label="BlitzElement home"
     >
-      <span
-        className={cn(
-          "grid h-10 w-10 shrink-0 place-items-center rounded-xl",
-          variant === "light"
-            ? "bg-primary shadow-[var(--shadow-elevated)]"
-            : "bg-white/10",
-        )}
-      >
-        <img src={LogoImage} alt="" className="h-8 w-8 object-contain" />
-      </span>
+
+        <img src={LogoImage} alt="" className="h-12 w-12 object-contain" />
+
       {!compact && (
         <span
           className={cn(

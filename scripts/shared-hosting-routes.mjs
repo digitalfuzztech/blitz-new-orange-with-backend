@@ -36,3 +36,18 @@ export const legacyRedirects = {
   "/app/reports": "/app/task-manager/reports",
   "/app/settings": "/app/task-manager/settings",
 };
+
+publicPaths.push(
+  "/portfolio",
+  ...[
+    "nepal-heaven",
+    "easyev-nepal",
+    "umanga-nepal",
+    "gamepills",
+    "aarogya",
+    "flybidesh",
+    "flash-flights",
+    "dreamworld-tour",
+  ].map((s) => "/portfolio/projects/" + s),
+);
+applicationPaths.push("/portfolio/print");
