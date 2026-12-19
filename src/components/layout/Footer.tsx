@@ -19,10 +19,9 @@ export function Footer() {
       <div className="relative mx-auto max-w-7xl px-5 py-16 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-[1.1fr_2fr]">
           <div className="space-y-6">
-            <Logo variant="dark" />
+            <Logo variant="dark-background" loading="lazy" />
             <p className="max-w-sm text-sm leading-relaxed text-muted-foreground">
-              {site.tagline}. We build the AI systems that run customer
-              engagement, revenue and operations for 2,400+ companies worldwide.
+              {site.tagline}. Technology and business tools, connected.
             </p>
             <div className="space-y-2 text-sm text-muted-foreground">
               <p className="flex items-center gap-2">

@@ -1,8 +1,9 @@
+import { SessionNavigationLink } from "@/components/platform/SessionNavigationLink";
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { SmartLink, isRouteLive } from "@/components/common/SmartLink";
 import { ArrowRight, ChevronDown, Menu, Search, X } from "lucide-react";
-import { Logo } from "./Logo";
+import { HeaderBrand } from "./Logo";
 import { Icon } from "@/components/common/Icon";
 import { products } from "@/data/products";
 import { services } from "@/data/services";
@@ -147,7 +148,7 @@ export function Navbar({ onOpenSearch }: { onOpenSearch: () => void }) {
         className="mx-auto flex h-16 max-w-7xl items-center gap-4 px-5 sm:px-8"
         aria-label="Main"
       >
-        <Logo />
+        <HeaderBrand />
 
         <ul className="ml-6 hidden flex-1 items-center gap-1 xl:flex">
           {menus
@@ -202,23 +203,7 @@ export function Navbar({ onOpenSearch }: { onOpenSearch: () => void }) {
           >
             <Search className="h-4 w-4" aria-hidden />
           </button>
-          <Link
-            to="/login"
-            className="hidden h-9 items-center rounded-full px-3 text-sm font-medium hover:bg-accent sm:inline-flex"
-          >
-            Login
-          </Link>
-          <SmartLink
-            to="/book-demo"
-            showBadge={false}
-            className="group hidden h-9 items-center gap-1.5 rounded-full bg-[image:var(--gradient-brand)] px-4 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-elevated)] transition-transform hover:-translate-y-0.5 hover:scale-[1.03] sm:inline-flex"
-          >
-            Book demo
-            <ArrowRight
-              className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
-              aria-hidden
-            />
-          </SmartLink>
+          <SessionNavigationLink className="group hidden h-9 items-center gap-1.5 rounded-full bg-[image:var(--gradient-brand)] px-4 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-elevated)] transition-transform hover:-translate-y-0.5 hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary sm:inline-flex" />
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
@@ -311,7 +296,7 @@ export function Navbar({ onOpenSearch }: { onOpenSearch: () => void }) {
             <div className="absolute top-0 right-0 h-full w-[85%] max-w-sm overflow-y-auto border-l border-border bg-background shadow-2xl">
               {/* Header */}
               <div className="sticky top-0 flex h-16 items-center justify-between border-b border-border bg-background px-5">
-                <Logo />
+                <HeaderBrand />
 
                 <button
                   type="button"
@@ -382,21 +367,10 @@ export function Navbar({ onOpenSearch }: { onOpenSearch: () => void }) {
                 )}
 
                 <div className="flex flex-col gap-3 pt-6">
-                  <Link
-                    to="/login"
+                  <SessionNavigationLink
                     onClick={() => setMobileOpen(false)}
-                    className="inline-flex h-12 items-center justify-center rounded-full border border-border text-sm font-semibold"
-                  >
-                    Login
-                  </Link>
-                  <SmartLink
-                    to="/book-demo"
-                    showBadge={false}
-                    onClick={() => setMobileOpen(false)}
-                    className="inline-flex h-12 items-center justify-center rounded-full bg-[image:var(--gradient-brand)] text-sm font-semibold text-primary-foreground"
-                  >
-                    Book Demo
-                  </SmartLink>
+                    className="inline-flex h-12 items-center justify-center gap-1.5 rounded-full bg-[image:var(--gradient-brand)] px-4 text-sm font-semibold text-primary-foreground shadow-[var(--shadow-elevated)] transition-transform hover:-translate-y-0.5 hover:scale-[1.03] focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+                  />
 
                   <SmartLink
                     to="/contact"
